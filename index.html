@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iAWAiSH — AI Interface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-wrap">
+          <div class="logo-icon">
+            <span class="logo-ring"></span>
+            <span class="logo-core">i</span>
+          </div>
+          <div class="logo-text">
+            <span class="logo-main">iAWAiSH</span>
+            <span class="logo-sub">Neural Interface v2.0</span>
+          </div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span class="btn-icon">⊕</span>
+        <span>New Session</span>
+      </button>
+
+      <div class="sessions-label">RECENT SESSIONS</div>
+      <div class="sessions-list" id="sessionsList"></div>
+
+      <div class="sidebar-footer">
+        <div class="footer-chip">
+          <span class="chip-dot"></span>
+          <span>Gemini Flash Lite</span>
+        </div>
+        <div class="footer-chip">
+          <span class="chip-dot chip-dot--green"></span>
+          <span>System Online</span>
+        </div>
+        <p class="footer-credit">Built by <strong>Awais</strong> · UAF</p>
+      </div>
+    </aside>
+
+    <!-- ═══════════ MAIN CHAT AREA ═══════════ -->
+    <main class="chat-main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-center">
+          <span class="topbar-title">iAWAiSH</span>
+          <span class="topbar-badge">LIVE</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="clearBtn" title="Clear chat">⌫</button>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat messages -->
+      <div class="chat-viewport" id="chatViewport">
+        <div class="chat-messages" id="chatMessages">
+          <!-- Welcome card -->
+          <div class="welcome-card" id="welcomeCard">
+            <div class="welcome-3d-wrap">
+              <div class="welcome-inner">
+                <div class="welcome-icon">◈</div>
+                <h1 class="welcome-title">iAWAiSH</h1>
+                <p class="welcome-subtitle">Neural Interface · Powered by Gemini</p>
+                <div class="welcome-divider"></div>
+                <p class="welcome-hint">Ask me anything. I'm ready to assist.</p>
+                <div class="welcome-tags">
+                  <span class="tag" data-prompt="Who built you?">Who built you?</span>
+                  <span class="tag" data-prompt="Explain quantum computing">Quantum computing</span>
+                  <span class="tag" data-prompt="Write a Python REST API">Python REST API</span>
+                  <span class="tag" data-prompt="Best practices for full stack development">Full Stack tips</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll-to-bottom button -->
+      <button class="scroll-fab" id="scrollFab" aria-label="Scroll to bottom">↓</button>
+
+      <!-- Input area -->
+      <div class="input-dock">
+        <div class="input-card">
+          <textarea
+            class="chat-input"
+            id="chatInput"
+            placeholder="Transmit your query…"
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <div class="input-actions">
+            <span class="char-counter" id="charCounter">0 / 4000</span>
+            <button class="send-btn" id="sendBtn" aria-label="Send message">
+              <span class="send-icon">⟶</span>
+            </button>
+          </div>
+        </div>
+        <p class="input-disclaimer">iAWAiSH may produce inaccurate information · Always verify critical data</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
